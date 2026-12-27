@@ -1,0 +1,108 @@
+/* For two — the sleeve, the ticket and the folded price list. */
+.duo{background:var(--cream);--ink:var(--pine)}
+.duo main{max-width:680px}
+.duo-cover{display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden}
+.duo header{width:100%;padding-block:calc(6px + env(safe-area-inset-top)) 4px}
+.tagline{width:clamp(136px,37vw,188px)}
+.duo-print{width:min(100%,52svh);position:relative;isolation:isolate}
+.big-word{width:92%;margin:auto}
+.cheers{display:block;width:100%;aspect-ratio:1.75;position:relative;isolation:isolate;margin:3% 0 2%;direction:ltr}
+.cheers>svg{position:absolute;color:var(--sun);z-index:-1;width:40%;left:-21.5%;top:-3%;rotate:16deg}
+.cheers>svg+svg{left:auto;right:-20%;top:14%;rotate:18deg}
+.cheers span{position:absolute;display:block;width:37%;left:17%;top:4%;rotate:13deg;filter:drop-shadow(3px 11px 6px #53280033);transition:transform .25s var(--ease)}
+.cheers span+span{left:48%;top:-4%;rotate:-11deg}
+.cheers img{clip-path:url(#sleeve);width:100%;height:auto}
+.cheers:active span{transform:translate(4%,1%) rotate(5deg)}
+.cheers:active span+span{transform:translate(-5%,1%) rotate(-5deg)}
+.invite{margin:12px auto 0;display:flex;position:relative;align-items:center;justify-content:center;gap:12px;min-height:48px;color:var(--cream);background:var(--pine);font-size:16px;font-weight:650;padding:9px 24px;min-width:215px;
+  mask:radial-gradient(circle at 0 50%,transparent 6px,#000 6.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 6px,#000 6.5px) right/51% 100% no-repeat}
+.invite svg:first-child{width:24px;color:var(--sky)}
+.invite .arrow{margin-inline-start:auto;width:19px}
+.invite:focus-visible{outline-offset:-5px}
+.duo-menu{padding:10px 5% max(30px,env(safe-area-inset-bottom))}
+.duo-head{display:flex;align-items:center;justify-content:space-between;margin:9px 0 11px}
+.duo h1{font-size:clamp(25px,6.6vw,36px);line-height:1.35;font-weight:900}
+.duo h1:lang(en){letter-spacing:-.04em}
+.duo-head button{min-height:44px;font-size:14px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.band{display:flex;gap:9px;justify-content:start;align-items:center;width:100%;font-size:19px;font-weight:740;padding-inline-end:6%;min-height:57px;background:var(--ground);color:var(--ink)}
+.band small{font-size:14px;font-weight:500;direction:ltr}
+.band-art{align-self:stretch;width:21%;position:relative;overflow:hidden;margin-inline-end:4%}
+.band-art svg{position:absolute;top:var(--cut);height:300%;left:50%;translate:-50%;max-width:none;color:var(--thread)}
+.black-fold{--ground:var(--clay);--ink:var(--cream);--thread:var(--cream)}
+.milk-fold{--ground:var(--sun);--ink:#172e1d;--thread:var(--sky)}
+.ice-fold{--ground:var(--sky);--thread:var(--pine)}
+.cross{position:relative;margin-inline-start:auto;width:18px;height:18px}
+.cross::before,.cross::after{content:'';position:absolute;inset:calc(50% - 1px) 0;background:currentColor;border-radius:4px}
+.cross::after{transform:rotate(90deg);transition:transform 180ms var(--ease)}
+[aria-expanded=true] .cross::after{transform:none}
+.slip{padding:4px 0 9px;animation:lift .2s var(--ease)}
+.slip article,.duo-drink{display:flex;align-items:center}
+.duo-drink{flex:1;gap:10px;padding:12px 0}
+.duo-drink strong,.duo-drink small{display:block}
+.duo-drink strong{font-size:17px;font-weight:750}
+.duo-drink small{font-size:13px;font-weight:500;color:#645342}
+.duo-drink span:first-child small:lang(en){font-size:11px;letter-spacing:.065em;text-transform:uppercase}
+.duo-drink .leader{flex:1;border-bottom:2px dotted #25422b66}
+.duo .favorite{margin-inline:4px -7px}
+.duo .favorite .icon{width:18px}
+.duo .favorite[aria-pressed=true]{color:var(--clay)}
+.duo footer{display:flex;justify-content:center;padding-top:36px}
+.duo footer .brand{width:160px}
+.duo dialog{background:var(--cream);border-radius:0}
+.duo dialog::before{content:'';display:block;height:14px;background:repeating-linear-gradient(90deg,var(--pine) 0 12px,var(--sky) 12px 24px)}
+.duo .close{top:23px;background:transparent}
+.duo-detail .invite{margin-top:24px}
+.duo-detail .meta{min-height:34px}
+.duo-detail h2{font-size:34px;margin:12px 0 6px}
+.duo .detail-actions .favorite{margin:0}
+.duo .detail-actions .favorite[aria-pressed=true]{background:var(--clay)}
+.composer{padding:8px 6% max(22px,env(safe-area-inset-bottom))}
+.composer h2{font-size:22px;margin:7px 0 14px;padding-inline-end:38px}
+.composer img{display:block;width:min(100%,37dvh);height:auto;margin:auto}
+.invite-options{display:grid;margin-top:18px;gap:11px}
+.composer label{display:flex;align-items:center;gap:10px;border-bottom:2px dotted var(--pine);direction:ltr}
+.composer label:focus-within{border-bottom-style:solid}
+.composer label svg{width:27px}
+.composer input{color:inherit;caret-color:var(--clay);background:none;width:100%;min-width:0;height:44px;border:0;outline:none;font:inherit;font-weight:600;font-size:17px}
+.composer input::placeholder{color:#665747}
+.composer a{display:grid;place-items:center;min-height:48px;background:var(--pine);color:var(--cream);font-weight:650}
+.composer a:not([href]){opacity:.55;pointer-events:none}
+.composer p{text-align:center;font-size:13px}
+@media (hover:hover){
+  .cheers:hover span{transform:translate(3%,0) rotate(4deg)}
+  .cheers:hover span+span{transform:translate(-3%,0) rotate(-4deg)}
+  .invite:hover,.composer a:hover{background:#152e1b}
+  .duo-drink:hover strong,.duo-head button:hover{color:var(--clay)}
+  .band:hover .cross{scale:1.16}
+}
+@media (max-width:359px){
+  .duo .price{font-size:14px}
+  .duo-drink{gap:4px}
+  .duo-drink strong{font-size:16px}
+  .duo-drink span:first-child small:lang(en){font-size:10px}
+  .duo .favorite{margin-inline:0 -8px}
+}
+@media (max-width:779px) and (max-height:680px){
+  .duo-print{width:min(100%,50svh)}
+  .duo header{padding-block:2px}
+  .invite{margin-top:6px;min-height:44px}
+  .duo-menu{padding-top:2px}
+  .duo-head{margin:6px 0}
+  .band{min-height:48px}
+}
+@media (min-width:780px){
+  .duo main{display:grid;grid-template-columns:50% 50%;max-width:1780px}
+  .duo-cover{height:100svh;min-height:540px;position:sticky;top:0;align-self:start;border-inline-end:1px solid #25422b4d;padding-bottom:3vh}
+  .duo header{position:absolute;inset:0 0 auto;padding:clamp(10px,2.4vh,30px) 6%}
+  .duo-print{width:min(100%,78svh);margin-top:8vh}
+  .duo-menu{min-height:100svh;padding:clamp(36px,calc(34svh - 140px),18svh) 9% 6vh}
+  .duo h1{font-size:clamp(32px,3.8vw,60px)}
+  .duo-head{margin:0 0 28px}
+  .band{min-height:clamp(62px,9vh,92px);font-size:clamp(20px,1.9vw,30px)}
+  .duo-drink strong{font-size:clamp(18px,1.6vw,25px)}
+  .duo-drink .price{font-size:clamp(15px,1.3vw,20px)}
+  .duo-drink{padding:16px 0}
+  .duo-cover .invite{font-size:18px;min-width:242px;min-height:56px;margin-top:4vh}
+  .duo footer{padding-top:6vh}
+}
+
