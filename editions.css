@@ -1,0 +1,292 @@
+/* Two local directions based on the blue shop sign and orange lettering. */
+.edition{
+  --midnight:#162a3d;
+  --denim:#3f5970;
+  --chalk:#fffaf0;
+  --rust:#ad4017;
+  --awning:repeating-linear-gradient(90deg,var(--sun) 0 12px,var(--sky) 12px 24px);
+  color:var(--midnight);
+  background:var(--chalk);
+}
+.edition :is(.price,.product strong,.duo-drink strong,.feature-text strong,.detail-copy h2){color:var(--pine)}
+.edition :is(.feature-text strong,.duo-head h1,.band,.invite,.strip-copy strong,dialog h2):lang(fa){
+  font-family:Lalezar,Vazir,sans-serif;font-weight:400;line-height:1.28;
+}
+.edition :is(.feature-text strong,.duo-head h1,.strip-copy strong,dialog h2):lang(en){font-weight:900;letter-spacing:-.04em}
+.edition :is(.saved,.language){color:var(--midnight)}
+.edition .saved b{background:var(--rust)}
+.edition .invite,.edition .composer a{
+  color:var(--midnight);background:var(--sun);font-weight:800;
+}
+.edition .invite{
+  min-height:51px;gap:14px;padding:8px 19px;min-width:0;
+  font-size:16px;transition:transform .24s var(--ease),background .24s;
+}
+.edition .invite:lang(fa){font-size:23px}
+.edition .invite svg:first-child{width:26px;color:var(--chalk)}
+.edition .invite .arrow{box-sizing:content-box;padding-left:13px;border-left:2px dotted #162a3d77}
+.edition .favorite[aria-pressed=true]{color:var(--rust)}
+.edition footer{color:var(--sun)}
+.edition dialog{color:var(--midnight);background:var(--chalk);border-radius:24px 24px 0 0}
+.edition dialog p,.edition .meta,.edition .duo-drink small{color:var(--denim)}
+.edition dialog::before{content:'';display:block;height:11px;background:var(--awning)}
+.edition dialog::backdrop{background:#11233599}
+.edition dialog .close{top:19px;background:var(--chalk)}
+.edition .detail-actions{margin-top:12px;border-color:#162a3d33}
+.edition .detail-actions .favorite{color:var(--midnight)!important;background:var(--sky);margin:0}
+.edition .detail-actions .favorite[aria-pressed=true]{background:var(--sun)}
+.edition .detail-copy .invite{margin-top:14px}
+.edition .composer h2:lang(fa),.edition .collection h2:lang(fa){font-size:30px}
+.edition .composer label{border-color:var(--denim)}
+.edition .composer label svg{color:var(--sun)}
+.edition .composer .coffee-picker{direction:inherit}
+.coffee-picker select{border:0;background:transparent;font:inherit;font-weight:650;font-size:16px;flex:1;min-width:0;min-height:44px;color:inherit}
+.edition .composer img{width:min(100%,36dvh)}
+.edition .composer .invite-options{margin-top:11px;gap:8px}
+.edition .composer h2{margin-bottom:10px}
+.edition .composer input::placeholder{color:var(--denim)}
+.edition .composer a{border-radius:12px}
+.edition .composer p{line-height:1.55}
+.edition dialog .detail-copy h2:lang(fa){font-size:36px}
+.edition :is(.tone0,.tone2,.tone4,.tone7){background:var(--sky)}
+.edition :is(.tone1,.tone5,.tone6,.tone8){background:#ffdebf}
+.edition .tone3{background:#ffe5cb}
+
+/* For Two in Blue. The invitation is a punched ticket on the cup sleeve. */
+.blue .duo-cover{position:relative;background:var(--sky);padding-bottom:26px}
+.blue .duo-cover::before,.together .sky-top::before{content:'';width:100%;height:10px;background:var(--awning);flex:none;display:block}
+.blue header{padding:calc(6px + env(safe-area-inset-top)) 5% 5px}
+.blue .tagline{width:clamp(128px,36vw,178px)}
+.blue .duo-print{width:min(100%,52svh)}
+.blue .big-word{width:89%;color:var(--sun)}
+.blue .cheers{margin:4% 0 1%;aspect-ratio:1.8}
+.blue .cheers>svg:first-child{top:-13%;left:-24%;rotate:24deg}
+.blue .cheers>svg:nth-child(2){top:9%;right:-19%;rotate:17deg}
+.blue .cheers span{filter:drop-shadow(3px 9px 5px #143b592b)}
+.blue .duo-cover .invite{margin-top:16px;z-index:1;transform:rotate(-2.5deg)}
+.blue .duo-cover .invite:active{transform:rotate(0) scale(.96)}
+.blue .duo-menu{padding:10px 5.2% max(30px,env(safe-area-inset-bottom))}
+.blue .duo-head{margin:6px 0 9px}
+.blue .duo-head h1{font-size:clamp(33px,9vw,45px)}
+.blue .duo-head h1:lang(en){font-size:clamp(24px,6.6vw,36px)}
+.blue .duo-head button{font-weight:650;font-size:13px;text-decoration-color:var(--sun);text-decoration-thickness:2px}
+.blue .fold{--ground:var(--sky);--ink:var(--midnight);--thread:var(--sun)}
+.blue .milk-fold{--ground:var(--sun);--thread:var(--sky)}
+.blue .band{min-height:clamp(55px,7.3svh,70px);gap:10px;font-size:19px;font-weight:800}
+.blue .band:lang(fa){font-size:26px}
+.blue .band small{font-family:DM,Vazir,sans-serif;font-size:14px;font-weight:600}
+.blue .band-art{width:23%;margin-inline-end:2%}
+.blue .cross{width:16px;height:16px}
+.blue .duo-drink{padding:11px 0}
+.blue .duo-drink strong{font-weight:850;font-size:18px}
+.blue .duo-drink .leader{border-color:#ea682d9e}
+.blue .price{font-weight:800}
+.blue .duo-drink span:first-child small:lang(en){font-weight:650}
+
+/* Showcase for Two. Slide the drink, then send the cup as an invitation. */
+.together .sky-top{background:var(--sky);position:relative;overflow:hidden;padding-bottom:0}
+.together .brand{color:var(--sun);width:clamp(160px,46vw,230px)}
+.together header{padding-block:calc(10px + env(safe-area-inset-top)) 5px}
+.together .feature{padding-bottom:24px}
+.together .feature-text strong{font-size:clamp(34px,10.5vw,58px)}
+.together .feature-text strong:lang(en){font:400 clamp(24px,7vw,39px)/1.32 Anton,DM,sans-serif;letter-spacing:0;text-transform:uppercase}
+.together .feature-text .price{font-size:18px;font-weight:800;margin-top:1px}
+.together .feature-art>svg{rotate:-9deg;height:101%;right:21%}
+.together .feature-art:lang(en)>svg{right:7%}
+.together .more{margin-top:15px;background:var(--chalk);color:var(--midnight);font-weight:800;min-height:42px}
+.together .dots{bottom:-2px}
+.together .dots button{width:33px}
+.together .dots button::after{background:#162a3d55;height:7px;width:7px}
+.together .dots button[aria-pressed=true]::after{width:23px;background:var(--rust)}
+.invite-strip{
+  position:relative;isolation:isolate;width:100%;display:flex;align-items:center;
+  gap:4.5%;padding:0 6%;background:var(--sun);min-height:76px;
+}
+.invite-strip:active{transform:none}
+.mini-pair{width:27%;max-width:106px;position:relative;align-self:stretch;direction:ltr}
+.mini-pair span{width:57%;position:absolute;left:0;bottom:10%;rotate:14deg;filter:drop-shadow(1px 5px 3px #4420183b);transition:transform .3s var(--ease)}
+.mini-pair span+span{left:43%;bottom:16%;rotate:-11deg}
+.mini-pair img{clip-path:url(#sleeve);width:100%;height:auto}
+.invite-strip:active .mini-pair span{transform:translateX(7%) rotate(5deg)}
+.invite-strip:active .mini-pair span+span{transform:translateX(-7%) rotate(-5deg)}
+.strip-copy{display:grid;gap:2px;line-height:1.25;padding-block:10px}
+.strip-copy strong{font-size:clamp(22px,6vw,27px)}
+.strip-copy strong:lang(en){font-size:clamp(16px,4.4vw,24px)}
+.strip-copy span{font-size:13px;font-weight:650}
+.invite-strip>.arrow{margin-inline-start:auto;width:37px;height:37px;padding:8px;background:var(--sky);border-radius:50%}
+.invite-strip::after{content:'';position:absolute;inset-inline-end:calc(6% + 56px);height:78%;border-inline-end:2px dotted #162a3d61}
+.together .catalog{padding:0 4.7% max(30px,env(safe-area-inset-bottom));background:var(--chalk);border-radius:0;min-height:0}
+.together nav{display:grid;grid-template-columns:repeat(4,1fr);padding-block:16px;background:var(--chalk);z-index:2}
+.together nav button{min-width:0;min-height:68px;display:grid;grid-template-columns:100%;align-content:space-between;font-size:15px;font-weight:800;
+  padding-top:8px;background:var(--sky);transition:background .22s}
+.together nav button:lang(fa){font-size:17px}
+.together nav button:first-child{border-start-start-radius:14px;border-end-start-radius:14px;overflow:hidden}
+.together nav button:last-child{border-start-end-radius:14px;border-end-end-radius:14px;overflow:hidden}
+.together nav button:active{transform:none}
+.together nav button[aria-pressed=true]{background:var(--sun)}
+.thread{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:1.53;max-height:80px;color:var(--sun);transition:color .22s}
+/* Four windows on the packaging artwork. The 310 × 912 ribbon keeps its native proportions. */
+.thread svg{position:absolute;top:8px;left:calc(-100% * var(--segment));width:400%;max-width:none;transform:rotate(180deg)}
+[aria-pressed=true] .thread{color:var(--sky)}
+.together .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+.together .tile{border-radius:15px;aspect-ratio:1.12}
+.together .grid strong{font-size:18px;font-weight:850;margin:8px 2px 0}
+.together .grid .price{font-weight:750;font-size:15px}
+.together footer{width:168px;margin:40px auto 10px}
+@media(max-width:679px){
+  .together .feature-art .cup{max-width:254px}
+  .together .feature-art>svg{max-height:286px}
+  .together .feature{max-width:532px}
+  .mini-pair{max-width:91px}
+  .together .grid{max-width:520px;margin-inline:auto}
+}
+@media (hover:hover) {
+  .edition .invite:hover,.edition .composer a:hover{background:#fb8545}
+  .blue .duo-cover .invite:hover{transform:rotate(-1deg) translateY(-2px)}
+  .edition .duo-drink:hover strong,.edition .duo-head button:hover{color:var(--rust)}
+  .together nav button[aria-pressed=false]:hover{background:#aad6ff}
+  .invite-strip:hover .mini-pair span{transform:translateX(6%) rotate(4deg)}
+  .invite-strip:hover .mini-pair span+span{transform:translateX(-6%) rotate(-4deg)}
+}
+@media(max-width:359px){
+  .edition .price{font-size:14px}
+  .blue .duo-drink strong{font-size:16px}
+  .together .feature-text .price{font-size:15px}
+  .invite-strip{gap:3%;padding-inline:4%}
+  .invite-strip::after{display:none}
+  .together nav button{font-size:13px}
+  .together .brand{width:142px}
+  .together .more{padding:10px;font-size:12px}
+}
+@media(max-width:679px) and (max-height:700px){
+  .blue .duo-cover{padding-bottom:17px}
+  .blue .duo-print{width:min(100%,47svh)}
+  .blue .duo-cover .invite{margin-top:11px;min-height:46px}
+  .blue .duo-head{margin:0 0 6px}
+  .blue .band{min-height:50px}
+  .together .spotlight{min-height:168px;height:min(50vw,30svh)}
+  .together .feature-art .cup{max-width:29svh}
+  .together .feature{padding-bottom:21px}
+  .together .feature-art>svg{max-height:30svh}
+  .together nav{padding-block:12px}
+}
+@media(min-width:680px){
+  .edition dialog{border-radius:22px}
+  .together main{display:grid;grid-template-columns:min(44%,650px) 1fr;max-width:1650px}
+  .together .sky-top{min-height:560px;height:100dvh;display:flex;flex-direction:column;position:sticky;top:0;align-self:start}
+  .together .brand{width:min(25vw,245px)}
+  .together .feature{padding:0 0 4vh}
+  .together .feature-text strong,.together .feature-text strong:lang(en){font-size:clamp(32px,4.2vw,62px)}
+  .together .feature-art{width:min(79%,40vh)}
+  .together .dots{bottom:1.25vh}
+  .together .catalog{padding-inline:6%}
+  .together nav{padding-block:24px}
+  .together nav button{font-size:17px;min-height:74px}
+  .together nav button:lang(fa){font-size:19px}
+  .invite-strip{min-height:98px}
+  .strip-copy strong{font-size:clamp(20px,2.1vw,30px)}
+  .together .grid{gap:27px 19px}
+  .together .grid strong{font-size:21px}
+  .together .grid .price{font-size:17px}
+}
+@media(min-width:680px) and (max-width:1080px){
+  .invite-strip{gap:3%;padding-inline:4%;min-height:88px}
+  .invite-strip::after{display:none}
+  .strip-copy strong:lang(en){font-size:clamp(15px,1.9vw,20px)}
+  .strip-copy span{font-size:12px}
+  .together nav button{font-size:15px}
+}
+@media(min-width:680px) and (max-height:670px){
+  .together .sky-top{min-height:515px}
+  .together .feature{padding-bottom:32px}
+  .together .dots{bottom:0}
+  .together .feature-art{width:min(62%,33svh)}
+  .together .feature-text strong,.together .feature-text strong:lang(en){font-size:32px}
+  .together .more{margin-top:6px}
+  .together .spotlight{gap:6px}
+  .together .invite-strip{min-height:76px}
+  .mini-pair{max-width:90px}
+}
+@media(min-width:780px){
+  .blue .duo-cover{position:sticky;padding-bottom:2vh}
+  .blue .duo-cover::before{position:absolute;top:0;height:16px}
+  .blue header{padding-top:calc(16px + 2.5vh)}
+  .blue .duo-print{width:min(100%,74svh);margin-top:8vh}
+  .blue .duo-cover .invite{margin-top:4vh;min-height:56px;padding-inline:28px}
+  .blue .duo-menu{padding:clamp(34px,calc(31svh - 137px),17svh) 9% 6vh}
+  .blue .duo-head{margin-bottom:20px}
+  .blue .duo-head h1{font-size:clamp(34px,4vw,60px)}
+  .blue .band{min-height:clamp(64px,9vh,92px);font-size:23px}
+  .blue .band:lang(fa){font-size:32px}
+  .blue .duo-drink strong{font-size:clamp(19px,1.65vw,24px)}
+  .blue .duo-drink{padding-block:16px}
+  .blue .price{font-size:clamp(15px,1.3vw,20px)}
+}
+@media(min-width:1120px){
+  .together .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* The mark and tagline retain their actual lettering. Use a related reading face
+   for new Persian text and the presentation's Plus Jakarta Sans for Latin. */
+@font-face{font-family:Baloo;src:url(fonts/baloo-bhaijaan-2.woff2) format('woff2');font-weight:400 800;font-display:swap}
+@font-face{font-family:Jakarta;src:url(fonts/plus-jakarta-sans.woff2) format('woff2');font-weight:200 800;font-display:swap}
+.signature{
+  --type:Jakarta,Baloo,Vazir,sans-serif;
+  font-weight:550;
+}
+.signature:lang(en),.signature:lang(fa),.signature :lang(en),.signature :lang(fa),
+.signature.edition :is(.feature-text strong,.duo-head h1,.band,.invite,.strip-copy strong,dialog h2):lang(fa),
+.signature.together .feature-text strong:lang(en),.signature.blue .band small{
+  font-family:var(--type);
+}
+.signature.edition :is(.feature-text strong,.duo-head h1,.band,.invite,.strip-copy strong,dialog h2):lang(fa){font-weight:800;line-height:1.32}
+.signature.blue .tagline{width:30px;color:var(--sun)}
+.signature.blue .big-word{width:87%;margin-block:4px 8px}
+.signature.blue .duo-head h1:lang(fa){font-size:clamp(29px,8.2vw,47px)}
+.signature.blue .band:lang(fa){font-size:23px}
+.signature .invite:lang(fa){font-size:21px}
+.signature .price{font-weight:750}
+.signature .price small{font-weight:580}
+.signature .duo-drink strong,.signature .grid strong{font-weight:800;line-height:1.4}
+.signature .duo-drink strong:lang(fa),.signature .grid strong:lang(fa){font-size:20px}
+.signature .duo-drink span:first-child small:lang(en),.signature .second-name:lang(en){
+  font-weight:650;letter-spacing:.11em;font-size:10px;text-transform:uppercase;
+}
+.signature .second-name{display:block;color:var(--denim);line-height:1.65}
+.signature .price bdi:lang(fa){font-family:Vazir,sans-serif;font-weight:750}
+.signature .second-name:lang(fa){font-size:16px;font-weight:650}
+.signature .grid .second-name{margin-inline:3px}
+.signature .grid .price{margin-top:3px}
+.signature.together .feature-text strong:lang(fa){font-size:clamp(30px,9vw,54px)}
+.signature.together .feature-text strong:lang(en){font-weight:800;font-size:clamp(21px,5.85vw,33px);letter-spacing:-.04em;text-transform:none}
+.signature .feature-text .second-name:lang(en){font-size:11px;letter-spacing:.14em}
+.signature .feature-text .price{margin-top:6px}
+.signature .feature-text .more{margin-top:11px}
+.signature .strip-copy strong:lang(fa){font-size:clamp(19px,5.4vw,25px)}
+.signature .strip-copy span:lang(fa){font-size:14px}
+.signature nav button:lang(fa){font-size:18px}
+.signature nav button:lang(en){font-size:14px;letter-spacing:-.02em}
+.signature .detail-copy h2:lang(fa){font-size:32px}
+.signature dialog p:lang(fa){font-size:17px}
+.signature .composer input,.signature .composer select{font-weight:650}
+@media(min-width:680px){
+  .signature.together .feature-text strong:lang(fa){font-size:clamp(35px,4.2vw,62px)}
+  .signature.together .feature-text strong:lang(en){font-size:clamp(32px,3.8vw,54px)}
+  .signature .feature-text .second-name:lang(en){font-size:14px}
+  .signature.together .feature-art{width:min(77%,35svh)}
+  .signature nav button:lang(en){font-size:16px}
+  .signature .grid strong:lang(fa){font-size:23px}
+  .signature .grid .second-name:lang(en){font-size:11px}
+}
+@media(min-width:780px){
+  .signature.blue .band:lang(fa){font-size:29px}
+  .signature.blue .duo-drink strong:lang(fa){font-size:clamp(21px,1.8vw,27px)}
+  .signature.blue .duo-head h1:lang(fa){font-size:clamp(34px,4vw,60px)}
+}
+@media(max-width:359px){
+  .signature nav button:lang(en){font-size:12px}
+  .signature .duo-drink strong:lang(en){font-size:15px}
+  .signature .duo-drink strong:lang(fa){font-size:17px}
+  .signature .duo-drink small:lang(en){font-size:9px}
+}
+

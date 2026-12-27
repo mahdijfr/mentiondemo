@@ -1,6 +1,11 @@
 const params = new URLSearchParams(location.search);
-const modes = ['sky', 'forest', 'print', 'duo'];
-const mode = modes.includes(params.get('view')) ? params.get('view') : 'sky';
+const modes = ['sky', 'forest', 'print', 'duo', 'blue', 'together', 'blue-type', 'together-type'];
+const view = modes.includes(params.get('view')) ? params.get('view') : 'sky';
+const signature = view.endsWith('-type');
+const mode = view.replace(/-type$/,'');
+const hasInvite = ['duo','blue','together'].includes(mode);
+const isPairMenu = mode==='duo'||mode==='blue';
+const isShowcase = mode==='sky'||mode==='together';
 const body = document.body;
 const root = document.documentElement;
 const main = document.querySelector('main');
@@ -51,18 +56,23 @@ function tabs(ids, active) {
 function feature() {
   const d = get(featured[page]);
   return `<button class="spotlight" data-open="${d.id}">
-    <span class="feature-text"><strong>${label(d.id)}</strong>${price(d)}
+    <span class="feature-text"><strong>${label(d.id)}</strong>${otherName(d)}${price(d)}
     <span class="more">${t('مشاهدهٔ جزئیات','View details')}${icon('arrow')}</span></span>
     <span class="feature-art">${identity.loop}${picture(d)}</span>
   </button>
   <div class="dots">${featured.map((id,i)=>`<button data-index="${i}" aria-label="${label(id)}" aria-pressed="${i === page}"></button>`).join('')}</div>`;
+}
+function otherName(d){
+  if(mode!=='together'||!signature) return '';
+  const alt=t('en','fa');
+  return `<span class="second-name" lang="${alt}" dir="${t('ltr','rtl')}">${d[alt][0]}</span>`;
 }
 function grid() {
   return drinks.filter(d=>category==='all'||d.group===category).map(d=>`
     <article>
       <button class="product" data-open="${d.id}">
         <span class="tile tone${d.photo}">${picture(d)}</span>
-        <strong>${label(d.id)}</strong>${price(d)}
+        <strong>${label(d.id)}</strong>${otherName(d)}${price(d)}
       </button>
       ${heart(d.id)}
     </article>`).join('');
@@ -72,6 +82,36 @@ function sky() {
     <div class="feature" data-swipe>${feature()}</div></div>
     <div class="catalog">${tabs(['all',...categories],category)}
     <section class="grid" aria-live="polite">${grid()}</section></div>`;
+}
+function together() {
+  const groups=['all',...categories];
+  // Keep the supplied contours inline so the gallery works over file:// too.
+  const ribbon=identity.ribbon.replace('<svg ','<svg id="packaging-ribbon" width="310" height="912" ');
+  const thread=`<svg viewBox="110 0 1568 310" aria-hidden="true">
+    <g transform="translate(1788 0) rotate(90)">
+      <use href="#packaging-ribbon"/><use href="#packaging-ribbon" y="876"/>
+    </g>
+  </svg>`;
+  return `<div class="sky-top">${masthead()}
+    <h1 class="sr">${t('منوی قهوه','Coffee menu')}</h1>
+    <div class="feature" data-swipe>${feature()}</div>
+    <button class="invite-strip" data-invite="${featured[page]}">
+      <span class="mini-pair">${cupPair()}</span>
+      <span class="strip-copy"><strong>${t('یه قهوه با هم؟','Coffee together?')}</strong>
+        <span>${t('ساخت دعوت‌نامه','Make an invitation')}</span></span>
+      ${icon('arrow')}
+    </button>
+  </div>
+  <div class="catalog">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${ribbon}</defs></svg>
+    <nav aria-label="${t('دسته‌بندی قهوه','Coffee categories')}">
+      ${groups.map((id,i)=>`<button data-group="${id}" aria-pressed="${category===id}">
+        ${groupName(id)}<span class="thread" aria-hidden="true" style="--segment:${lang==='fa'?3-i:i}">${thread}</span>
+      </button>`).join('')}
+    </nav>
+    <section class="grid" aria-live="polite">${grid()}</section>
+    <footer>${identity.slogan}</footer>
+  </div>`;
 }
 function row(d) {
   return `<article class="row"><button data-open="${d.id}">
@@ -108,7 +148,7 @@ function printMenu() {
 }
 function setTone() {
   const palette = ['#af4c2f','#c7e4ff','#25422b','#fdecd2','#af4c2f','#25422b','#c7e4ff','#af4c2f','#fdecd2'];
-  const color = mode==='print'?palette[page]:mode==='duo'?'#fdecd2':mode==='sky'?'#c7e4ff':'#162e21';
+  const color = mode==='print'?palette[page]:mode==='duo'?'#fdecd2':mode==='forest'?'#162e21':'#c7e4ff';
   body.style.setProperty('--tone',color);
   body.classList.toggle('light', color==='#c7e4ff'||color==='#fdecd2');
   document.querySelector('meta[name=theme-color]').content=color;
@@ -116,10 +156,11 @@ function setTone() {
 function render() {
   root.lang=lang;
   root.dir=t('rtl','ltr');
-  body.className=mode;
+  body.className=mode==='blue'?'duo edition blue':mode==='together'?'edition together':mode;
+  body.classList.toggle('signature',signature);
   document.title=t('منوی قهوه | منشن','Coffee menu | Mention');
   setTone();
-  main.innerHTML=({sky,forest,print:printMenu,duo:forTwo})[mode]();
+  main.innerHTML=({sky,forest,print:printMenu,duo:forTwo,blue:forTwo,together})[mode]();
   if (mode==='forest') syncJournal();
 }
 function selectGroup(id) {
@@ -133,10 +174,12 @@ function syncJournal() {
   if(current!==category) selectGroup(current);
 }
 function changePage(i) {
-  const size=mode==='sky'?featured.length:order.length;
+  const size=isShowcase?featured.length:order.length;
   page=(i+size)%size;
-  if(mode==='sky') main.querySelector('.feature').innerHTML=feature();
-  else {
+  if(isShowcase) {
+    main.querySelector('.feature').innerHTML=feature();
+    if(mode==='together') main.querySelector('.invite-strip').dataset.invite=featured[page];
+  } else {
     setTone();
     main.querySelector('.poster').innerHTML=posterBody();
     selectGroup(get(order[page]).group);
@@ -150,7 +193,7 @@ function openPanel(content) {
 }
 function detail(id) {
   const d=get(id);
-  if(mode==='duo'){
+  if(isPairMenu){
     openPanel(`<div class="detail-copy duo-detail"><div class="meta">${icon(d.group)} ${groupName(d.group)} · ${number(d.ml)} ${t('میلی‌لیتر','ml')}</div>
       <h2 id="dialog-title">${label(id)}</h2><p>${d[lang][2]}</p>
       <div class="detail-actions">${price(d)}${heart(id)}</div>${inviteButton(id)}</div>`);
@@ -162,13 +205,14 @@ function detail(id) {
       <h2 id="dialog-title">${label(id)}</h2>
       <p>${d[lang][2]}</p>
       <div class="detail-actions">${price(d)}${heart(id)}</div>
+      ${hasInvite?inviteButton(id):''}
     </div>`);
 }
 function showList(favorites) {
   const items = favorites ? drinks.filter(d=>saved.has(d.id)) : order.map(get);
   const title=favorites?t('علاقه‌مندی‌ها','Favorites'):t('فهرست قهوه‌ها','Coffee index');
   openPanel(`<div class="collection"><h2 id="dialog-title">${title}</h2>${items.length ? items.map(d=>`
-    <div class="choice"><button ${favorites?'data-open':'data-jump'}="${d.id}">${mode==='duo'?icon(d.group):picture(d)}
+    <div class="choice"><button ${favorites?'data-open':'data-jump'}="${d.id}">${isPairMenu?icon(d.group):picture(d)}
       <span>${label(d.id)}${price(d)}</span></button>${favorites?heart(d.id):''}</div>`).join('') :
     `<p>${t('با لمس قلب کنار هر قهوه، آن را اینجا نگه دارید.','Tap the heart on a coffee to keep it here.')}</p>`}</div>`);
 }
@@ -204,14 +248,15 @@ document.addEventListener('click',e=>{
   if('close' in a) dialog.close();
   if(a.save) toggleHeart(a.save);
   if(a.open) detail(a.open);
-  if(mode==='duo') duoClick(b);
+  if(hasInvite) duoClick(b);
   if(a.jump) {dialog.close();changePage(order.indexOf(a.jump));}
   if(a.group) {
     if(mode==='print') changePage(order.findIndex(id=>get(id).group===a.group));
-    else if(mode==='sky') {
+    else if(isShowcase) {
       selectGroup(a.group);
       main.querySelector('.grid').innerHTML=grid();
-      if(b.getBoundingClientRect().top<60) main.querySelector('nav').scrollIntoView();
+      const catalog=main.querySelector('.catalog');
+      if(catalog.getBoundingClientRect().top<0) catalog.scrollIntoView();
     } else document.getElementById(a.group).scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
   }
   if(a.step || a.index!==undefined) {
@@ -234,7 +279,11 @@ document.addEventListener('keydown',e=>{
   if(dialog.open || mode!=='print' || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
   changePage(page+(e.key==='ArrowLeft'?1:-1)*t(1,-1));
 });
-if(mode==='duo'){
+if(hasInvite){
+  if(mode==='blue'){
+    folds.clear();
+    folds.add('ice');
+  }
   const art=document.createElement('script');
   art.src='art/pair.js';
   art.onload=render;

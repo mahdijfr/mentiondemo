@@ -4,18 +4,21 @@ const folds = new Set(['black']);
 const inviteButton = (id='') => `<button class="invite" data-invite="${id}">
   ${identity.symbol}<span>${t('دعوت به قهوه','Invite for coffee')}</span>${icon('arrow')}</button>`;
 
-function forTwo(){
+function cupPair(){
   const stripe = typeof pair==='undefined' ? [] : pair;
+  return `<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+    <clipPath id="sleeve" clipPathUnits="objectBoundingBox"><path transform="scale(${1/780} ${1/1140})" d="${rim}"/></clipPath>
+  </defs></svg>
+  ${stripe.map((src,i)=>`<span><img class="cup-photo" data-cup="${i}" alt="" src="${src}" width="780" height="1140"></span>`).join('')}`;
+}
+function forTwo(){
   return `<div class="duo-cover">
-    ${masthead().replace(brand,`<span class="tagline">${identity.slogan}</span>`)}
+    ${masthead().replace(brand,`<span class="tagline">${mode==='blue'&&signature?identity.symbol:identity.slogan}</span>`)}
     <div class="duo-print">
-      <div class="big-word" role="img" aria-label="منشن · Mention">${identity.word}</div>
-      <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
-        <clipPath id="sleeve" clipPathUnits="objectBoundingBox"><path transform="scale(${1/780} ${1/1140})" d="${rim}"/></clipPath>
-      </defs></svg>
+      <div class="big-word" role="img" aria-label="منشن · Mention">${mode==='blue'&&signature?identity.mention:identity.word}</div>
       <button class="cheers" data-invite="" aria-label="${t('ساخت دعوت‌نامه با لیوان منشن','Make a Mention cup invitation')}">
         ${identity.loop}${identity.curl}
-        ${stripe.map(src=>`<span><img src="${src}" width="780" height="1140" alt=""></span>`).join('')}
+        ${cupPair()}
       </button>
     </div>
     ${inviteButton()}
@@ -59,24 +62,29 @@ function duoClick(button){
 }
 
 async function composeInvite(id){
-  const drink=id?label(id):t('قهوه','coffee');
   openPanel(`<div class="composer">
     <h2 id="dialog-title">${t('دعوت به قهوه','Invite for coffee')}</h2>
     <img width="1080" height="1350" alt="${t('پیش‌نمایش دعوت‌نامه','Invitation preview')}">
     <div class="invite-options">
+      ${mode==='duo'?'':`<label class="coffee-picker">${icon('black')}
+        <select aria-label="${t('انتخاب قهوه برای دعوت‌نامه','Coffee for the invitation')}">
+          <option value="">${t('قهوه','Coffee')}</option>
+          ${drinks.map(d=>`<option value="${d.id}" ${d.id===id?'selected':''}>${label(d.id)}</option>`).join('')}
+        </select></label>`}
       <label>${identity.symbol}<input type="text" dir="auto" spellcheck="false" maxlength="24" autocomplete="off"
         placeholder="${t('اسم دوستت','Your friend’s name')}" aria-label="${t('اسم دوستت','Your friend’s name')}"></label>
       <a download="mention-invitation.png">${t('ذخیرهٔ دعوت‌نامه','Save invitation')}</a>
       <p role="status">${t('برای ذخیره می‌توانی تصویر را هم لمس کنی و نگه داری.','You can also press and hold the image to save it.')}</p>
     </div></div>`);
   const field=dialog.querySelector('input');
+  const picker=dialog.querySelector('select');
   const preview=dialog.querySelector('img');
   const canvas=document.createElement('canvas');
   canvas.width=1080;
   canvas.height=1350;
   const link=dialog.querySelector('a');
   const status=dialog.querySelector('p');
-  const cup=main.querySelector('.cheers span:last-child img');
+  const cup=main.querySelector('[data-cup="1"]');
   let url,revision=0;
   const unavailable=()=>{status.textContent=t('تصویر بارگیری نشد. صفحه را دوباره باز کنید.','Image unavailable. Reload the page and try again.')};
   dialog.addEventListener('close',()=>{
@@ -84,11 +92,15 @@ async function composeInvite(id){
     field.closest('.composer').remove();
   },{once:true});
   try{
-    await Promise.all([cup.decode(),document.fonts.load('800 64px Vazir','قهوه'),document.fonts.load('800 64px DM')]);
+    const type=signature?['800 64px Baloo','800 64px Jakarta']:['800 64px Vazir','800 64px DM'];
+    await Promise.all([cup.decode(),document.fonts.load(type[0],'قهوه'),document.fonts.load(type[1],'Coffee'),
+      !signature && mode!=='duo' && document.fonts.load('64px Lalezar','قهوه')]);
     if(!preview.isConnected) return;
     field.oninput=()=>{
       const current=++revision;
       link.removeAttribute('href');
+      const selected=picker?picker.value:id;
+      const drink=selected?label(selected):t('قهوه','coffee');
       drawInvite(canvas,cup,field.value.trim().replace(/^@+/,''),drink);
       canvas.toBlob(blob=>{
         if(!preview.isConnected || current!==revision) return;
@@ -98,6 +110,7 @@ async function composeInvite(id){
         preview.src=link.href=url;
       },'image/png');
     };
+    if(picker) picker.onchange=field.oninput;
     field.oninput();
   }catch{ unavailable(); }
 }
@@ -105,8 +118,9 @@ async function composeInvite(id){
 // Draw with the same letterforms and cup outline as the cover. No network or storage.
 function drawInvite(canvas,cup,name,drink){
   const ctx=canvas.getContext('2d');
-  const colors=getComputedStyle(root);
-  const ink=colors.getPropertyValue('--pine'),sky=colors.getPropertyValue('--sky');
+  const colors=getComputedStyle(body);
+  const fresh=mode!=='duo';
+  const ink=colors.getPropertyValue(fresh?'--midnight':'--pine'),sky=colors.getPropertyValue('--sky');
   const orange=colors.getPropertyValue('--sun');
   function mark(key,x,y,w,color){
     const svg=new DOMParser().parseFromString(identity[key],'image/svg+xml').documentElement;
@@ -119,27 +133,29 @@ function drawInvite(canvas,cup,name,drink){
     ctx.fill(new Path2D(svg.querySelector('path').getAttribute('d')),'evenodd');
     ctx.restore();
   }
-  function line(text,y,size,width,dir=t('rtl','ltr')){
+  function line(text,y,size,width,dir=t('rtl','ltr'),display=false){
     ctx.direction=dir;
     ctx.textAlign='center';
     ctx.fillStyle=ink;
-    ctx.font='800 '+size+'px DM,Vazir,sans-serif';
+    const font=pt=>signature?'800 '+pt+'px Jakarta,Baloo,Vazir,sans-serif':
+      display && fresh && lang==='fa'?pt+'px Lalezar':'800 '+pt+'px DM,Vazir,sans-serif';
+    ctx.font=font(size);
     const actual=ctx.measureText(text).width;
-    if(actual>width) ctx.font='800 '+(size*width/actual)+'px DM,Vazir,sans-serif';
+    if(actual>width) ctx.font=font(size*width/actual);
     ctx.fillText(text,540,y);
   }
   ctx.fillStyle=sky;
   ctx.fillRect(0,0,1080,1350);
   mark('loop',-194,320,441,orange);
   mark('curl',795,468,465,orange);
-  ctx.fillStyle=ink;
+  ctx.fillStyle=fresh?orange:ink;
   for(let x=0;x<1080;x+=60){
     ctx.fillRect(x,0,30,43);
     ctx.fillRect(x,1307,30,43);
   }
   const who=name?'@'+name:'';
   line(who,148,74,900,'ltr');
-  line(t('یه '+drink+' با هم؟',drink==='coffee'?'Coffee together?':drink+' together?'),name?250:189,84,940);
+  line(t('یه '+drink+' با هم؟',drink==='coffee'?'Coffee together?':drink+' together?'),name?250:189,fresh?100:84,940,undefined,true);
   ctx.save();
   ctx.translate(267, name?282:235);
   ctx.scale(.7,.7);
@@ -148,7 +164,7 @@ function drawInvite(canvas,cup,name,drink){
   ctx.translate(-142,0);
   line(name,804,37,151);
   ctx.restore();
-  mark('word',245,1090,590,ink);
+  mark('word',245,1090,590,fresh?orange:ink);
   mark('slogan',373,1217,334,ink);
 }
 

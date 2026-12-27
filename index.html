@@ -4,23 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f3ed">
-  <title>منشن | چهار طرح منوی قهوه</title>
+  <title>منشن | هشت طرح منوی قهوه</title>
   <link rel="icon" href="art/symbol.svg">
   <link rel="stylesheet" href="shared.css">
   <link rel="stylesheet" href="preview.css">
   <script defer src="preview.js"></script>
 </head>
-<body>
+<body class="fresh">
   <header>
     <img alt="منشن · Mention" src="art/mention.svg">
     <h1>منوی قهوه</h1>
+    <div id="sets" role="group" aria-label="انتخاب مجموعه">
+      <button data-set="original" aria-pressed="false">چهار طرح اول</button>
+      <button data-set="fresh" aria-pressed="false">آبی و نارنجی</button>
+      <button data-set="signature-set" aria-pressed="true">تایپ منشن</button>
+    </div>
     <span>قیمت‌ها نمونه‌اند</span>
     <a id="qr" href="qr.html" aria-label="ساخت کد QR" title="ساخت کد QR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 13v4h4v4m-5-1h2m5-7v3m1 2v3M5.5 6.5h2m9 0h2m-13 11h2"/></svg></a>
     <button lang="en" id="lang">English</button>
   </header>
-  <nav id="variants"><button aria-pressed="true"></button><button aria-pressed="false"></button><button aria-pressed="false"></button><button aria-pressed="false"></button></nav>
+  <nav id="variants"></nav>
   <main>
-    <section class="active">
+    <section>
       <a href="coffee.html?view=sky"><span>ویترین</span></a>
       <iframe title="ویترین" src="coffee.html?view=sky"></iframe>
     </section>
@@ -35,6 +40,22 @@
     <section>
       <a href="coffee.html?view=duo"><span>دو فنجان</span></a>
       <iframe title="دو فنجان" src="coffee.html?view=duo"></iframe>
+    </section>
+    <section>
+      <a href="coffee.html?view=blue"><span>دو فنجان آبی</span></a>
+      <iframe title="دو فنجان آبی" src="coffee.html?view=blue"></iframe>
+    </section>
+    <section>
+      <a href="coffee.html?view=together"><span>ویترین دونفره</span></a>
+      <iframe title="ویترین دونفره" src="coffee.html?view=together"></iframe>
+    </section>
+    <section class="active">
+      <a href="coffee.html?view=blue-type"><span>دو فنجان آبی</span></a>
+      <iframe title="دو فنجان آبی با تایپ منشن" src="coffee.html?view=blue-type"></iframe>
+    </section>
+    <section>
+      <a href="coffee.html?view=together-type"><span>ویترین دونفره</span></a>
+      <iframe title="ویترین دونفره با تایپ منشن" src="coffee.html?view=together-type"></iframe>
     </section>
   </main>
 </body>
